@@ -1,55 +1,78 @@
-# Design Document
+Documento de Diseño
+Modelos de Clases
+Clase Task
 
-## Class Models
+Representa una única tarea dentro de la lista de tareas.
 
-### Task Class
-Represents a single task in the todo list.
+Es una dataclass inmutable (frozen) con los siguientes atributos:
 
-A frozen dataclass with the following attributes:
-- `id`: int - Unique identifier for the task
-- `title`: str - Title/description of the task
-- `priority`: Priority - Priority level (LOW, MEDIUM, HIGH)
-- `status`: Status - Current status (PENDING, IN_PROGRESS, COMPLETED)
+id: int — Identificador único de la tarea
 
-### TaskManager Class
-Manages a collection of tasks with automatic ID generation.
+title: str — Título o descripción de la tarea
 
-Methods:
-- `add_task(title: str, priority: Priority = MEDIUM, status: Status = PENDING) -> Task` - Add a new task and return it
-- `update_task(task_id: int, **updates) -> Task` - Update an existing task using keyword arguments
-- `get_by_status(status: Status) -> List[Task]` - Get all tasks with a specific status
-- `get_task(task_id: int) -> Task` - Get a task by its ID
+priority: Priority — Nivel de prioridad (BAJA, MEDIA, ALTA)
 
-## Enums
+status: Status — Estado actual (PENDIENTE, EN_PROGRESO, COMPLETADA)
 
-### Priority
-- LOW
-- MEDIUM
-- HIGH
+Clase TaskManager
 
-### Status
-- PENDING
-- IN_PROGRESS
-- COMPLETED
+Administra una colección de tareas con generación automática de identificadores.
 
-## Architecture
+Métodos:
 
-The application follows a simple layered architecture:
-- **Data Layer**: Task (frozen dataclass) and TaskManager classes handle data storage and manipulation
-- **Business Logic Layer**: TaskManager provides methods for task operations with automatic ID management
-- **Presentation Layer**: (Future) CLI or GUI interface
+add_task(title: str, priority: Priority = MEDIUM, status: Status = PENDING) -> Task — Agrega una nueva tarea y la devuelve
 
-## TDD Approach
+update_task(task_id: int, **updates) -> Task — Actualiza una tarea existente usando argumentos con nombre
 
-This project is developed using Test-Driven Development:
-1. Write failing tests first
-2. Implement minimal code to pass tests
-3. Refactor code while maintaining test coverage
-4. Repeat for each feature
+get_by_status(status: Status) -> List[Task] — Obtiene todas las tareas con un estado específico
 
-## Implementation Notes
+get_task(task_id: int) -> Task — Obtiene una tarea por su identificador
 
-- Task uses `dataclasses.dataclass(frozen=True)` for immutability
-- TaskManager automatically generates unique IDs for new tasks
-- All methods maintain 100% test coverage
-- API uses keyword arguments for better readability and maintainability
+Enumeraciones (Enums)
+Priority
+
+LOW → BAJA
+
+MEDIUM → MEDIA
+
+HIGH → ALTA
+
+Status
+
+PENDING → PENDIENTE
+
+IN_PROGRESS → EN_PROGRESO
+
+COMPLETED → COMPLETADA
+
+Arquitectura
+
+La aplicación sigue una arquitectura por capas simple:
+
+Capa de Datos: Las clases Task y TaskManager manejan el almacenamiento y manipulación de la información.
+
+Capa de Lógica de Negocio: TaskManager provee los métodos para operar sobre las tareas con gestión automática de identificadores.
+
+Capa de Presentación: (Futura) Interfaz de línea de comandos (CLI) o interfaz gráfica (GUI).
+
+Enfoque TDD
+
+Este proyecto fue desarrollado siguiendo el enfoque de Desarrollo Guiado por Pruebas (TDD):
+
+Escribir primero las pruebas que fallen
+
+Implementar el código mínimo necesario para que pasen
+
+Refactorizar el código manteniendo la cobertura de pruebas
+
+Repetir el proceso para cada nueva funcionalidad
+
+Notas de Implementación
+
+La clase Task usa dataclasses.dataclass(frozen=True) para garantizar la inmutabilidad.
+
+TaskManager genera automáticamente identificadores únicos para cada tarea nueva.
+
+Todos los métodos mantienen una cobertura de pruebas del 100%.
+
+La API usa argumentos con nombre (keyword arguments) para mejorar la legibilidad y el mantenimiento del código.
