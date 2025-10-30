@@ -5,19 +5,20 @@
 ### Task Class
 Represents a single task in the todo list.
 
-Attributes:
+A frozen dataclass with the following attributes:
 - `id`: int - Unique identifier for the task
 - `title`: str - Title/description of the task
-- `priority`: Enum - Priority level (LOW, MEDIUM, HIGH)
-- `status`: Enum - Current status (PENDING, IN_PROGRESS, COMPLETED)
+- `priority`: Priority - Priority level (LOW, MEDIUM, HIGH)
+- `status`: Status - Current status (PENDING, IN_PROGRESS, COMPLETED)
 
 ### TaskManager Class
-Manages a collection of tasks.
+Manages a collection of tasks with automatic ID generation.
 
 Methods:
-- `add_task(task: Task)` - Add a new task to the collection
-- `update_task(task_id: int, updates: dict)` - Update an existing task
-- `get_by_status(status: Enum)` - Get all tasks with a specific status
+- `add_task(title: str, priority: Priority = MEDIUM, status: Status = PENDING) -> Task` - Add a new task and return it
+- `update_task(task_id: int, **updates) -> Task` - Update an existing task using keyword arguments
+- `get_by_status(status: Status) -> List[Task]` - Get all tasks with a specific status
+- `get_task(task_id: int) -> Task` - Get a task by its ID
 
 ## Enums
 
@@ -34,8 +35,8 @@ Methods:
 ## Architecture
 
 The application follows a simple layered architecture:
-- **Data Layer**: Task and TaskManager classes handle data storage and manipulation
-- **Business Logic Layer**: TaskManager provides methods for task operations
+- **Data Layer**: Task (frozen dataclass) and TaskManager classes handle data storage and manipulation
+- **Business Logic Layer**: TaskManager provides methods for task operations with automatic ID management
 - **Presentation Layer**: (Future) CLI or GUI interface
 
 ## TDD Approach
@@ -45,3 +46,10 @@ This project is developed using Test-Driven Development:
 2. Implement minimal code to pass tests
 3. Refactor code while maintaining test coverage
 4. Repeat for each feature
+
+## Implementation Notes
+
+- Task uses `dataclasses.dataclass(frozen=True)` for immutability
+- TaskManager automatically generates unique IDs for new tasks
+- All methods maintain 100% test coverage
+- API uses keyword arguments for better readability and maintainability
