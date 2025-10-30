@@ -1,4 +1,5 @@
 from enum import Enum
+from dataclasses import dataclass
 
 
 class Priority(Enum):
@@ -13,28 +14,12 @@ class Status(Enum):
     COMPLETED = "completed"
 
 
+@dataclass(frozen=True)
 class Task:
-    def __init__(self, id: int, title: str, priority: Priority, status: Status):
-        self._id = id
-        self._title = title
-        self._priority = priority
-        self._status = status
-
-    @property
-    def id(self) -> int:
-        return self._id
-
-    @property
-    def title(self) -> str:
-        return self._title
-
-    @property
-    def priority(self) -> Priority:
-        return self._priority
-
-    @property
-    def status(self) -> Status:
-        return self._status
+    id: int
+    title: str
+    priority: Priority
+    status: Status
 
     def __str__(self) -> str:
-        return f"Task(id={self._id}, title='{self._title}', priority={self._priority.__class__.__name__}.{self._priority.name}, status={self._status.__class__.__name__}.{self._status.name})"
+        return f"Task(id={self.id}, title='{self.title}', priority={self.priority.__class__.__name__}.{self.priority.name}, status={self.status.__class__.__name__}.{self.status.name})"
